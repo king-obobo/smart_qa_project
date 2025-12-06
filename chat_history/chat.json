@@ -1,0 +1,42 @@
+{
+    "QA__what is the name of the historic lodge mentioned in the text?": "The historic lodge mentioned in the text is Willow Creek Lodge.",
+    "QA__in what year was the willow creek lodge founded?": "The Willow Creek Lodge was founded in 1928.",
+    "extract_entities_session_context": {
+        "People": [
+            "Elias Thorne",
+            "Clara \"The Canary\" Bell",
+            "Mr. Arthur Finch",
+            "Chief Sergeant Reynolds",
+            "Ms. Penelope Cruz",
+            "Mr. Robert \"Robbie\" Davis",
+            "Mrs. Eleanor Vance",
+            "Sarah Chen",
+            "Chief Miller"
+        ],
+        "Dates": [
+            "1928",
+            "1945",
+            "1950s",
+            "1955-07",
+            "1971-12",
+            "1971-12-14",
+            "1971-12-15",
+            "1972-01-05",
+            "2018",
+            "2019-10-23",
+            "2019-10-25",
+            "2019-11-03",
+            "2020-06-01"
+        ],
+        "Locations": [
+            "Oakhaven",
+            "Whispering Pines forest",
+            "Willow Creek Lodge",
+            "Willow Creek",
+            "Lodge's library (Room 203)",
+            "maintenance shed",
+            "old well near the kitchen",
+            "Florida"
+        ]
+    }
+}
