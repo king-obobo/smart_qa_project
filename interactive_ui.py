@@ -15,9 +15,6 @@ DEFAULT_CONTEXT_FILE = "Data/llm_text_test.txt"
 def initialize_client_and_context() -> LLMClient | None:
     """Initializes the LLMClient and loads the context file."""
     try:
-        # LLMClient is designed to load API key from environment variables (via load_dotenv)
-        # We pass None here because the client constructor will look it up.
-        client = LLMClient(api_key) 
         
         context_path = Path(DEFAULT_CONTEXT_FILE)
         if not context_path.is_file():
@@ -26,6 +23,7 @@ def initialize_client_and_context() -> LLMClient | None:
         print(f"✅ Initializing LLM Client...")
         print(f"✅ Loading context from: {context_path}...")
         
+        client = LLMClient(api_key) 
         # This sends the file content to the chat session once
         client.send_first_message_with_context(context_path) 
         
