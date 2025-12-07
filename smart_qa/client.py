@@ -7,14 +7,14 @@ import logging
 import os
 from google.genai.errors import APIError
 from .custom_exception import (
-    AuthenticationError, RateLimitExceeded, InvalidRequest,
-    ServerError, ResourceNotFoundException
+    AuthenticationError, ResourceNotFoundException
     
 )
 from tenacity import (
     retry, wait_exponential, stop_after_attempt, 
-    retry_if_exception_type, before_sleep_log, RetryCallState
+    retry_if_exception_type, before_sleep_log
 )
+from .helper_func import handle_max_retries
 
 
 logger = setup_logger(__name__)
@@ -23,40 +23,6 @@ logger = setup_logger(__name__)
 RETRY_EXCEPTIONS = (
     APIError
 )
-
-
-def handle_max_retries(retry_state: RetryCallState):
-    """Callback executed when all retries have failed."""
-    # The final exception raised is stored in retry_state.outcome.exception()
-    last_exception = retry_state.outcome.exception()
-    
-    # Raise your specific custom exception based on the last underlying error
-    if not isinstance(last_exception, APIError):
-        raise last_exception
-    
-    
-    status_code = last_exception.status_code
-    
-    # Log the failure
-    logger.error(f"Failed after max retries (3 attempts). Last error: {type(last_exception).__name__}: {last_exception}")
-    
-    if status_code == 401:
-        raise AuthenticationError("API key is invalid or unauthorized.") from last_exception
-    
-    elif status_code == 404:
-        raise ResourceNotFoundException("The requested resource (e.g., model) was not found.") from last_exception
-    
-    elif status_code == 429:
-        raise RateLimitExceeded("API rate limit exceeded, even after retrying.") from last_exception
-    
-    elif 400 <= status_code < 500:
-        raise InvalidRequest(f"Invalid API request (Status {status_code}). Check your prompt/config.") from last_exception
-    
-    elif 500 <= status_code < 600:
-        raise ServerError("LLM API failed after maximum retries due to a server or transient error.") from last_exception
-    
-    raise last_exception
-    
     
 API_RETRY_DECORATOR = retry(
     wait=wait_exponential(multiplier=1, min=2, max=10),
@@ -87,6 +53,8 @@ class LLMClient:
         
     
     def _generate_system_instructions(self) -> str:
+        """Simply generates the system instruction to be used by the LLM"""
+        
         system_prompt = """
         **--- Conditional Persona Configuration ---**
 
@@ -114,6 +82,15 @@ class LLMClient:
 
 
     def _generate_chat_configs(self, system_instruction: str) -> types:
+        """
+        Generates the chat configuration to be used for the chat session
+
+        Args:
+            system_instruction (str): Contains the system instruction to be passed to the LLM
+
+        Returns:
+            types: Configuration for the LLM client
+        """
         return types.GenerateContentConfig(
             system_instruction=system_instruction
             )
@@ -129,6 +106,12 @@ class LLMClient:
     
     
     def start_chat_session(self):
+        """
+        Starts the start session
+
+        Returns:
+            chat_session: returns chat session
+        """
         system_instruction = self._generate_system_instructions()
         chat_config = self._generate_chat_configs(system_instruction)
         
@@ -137,23 +120,45 @@ class LLMClient:
         return chat_session
     
     
-    def load_file(self, file_path: Path):
+    def load_file(self, file_path: str) -> str:
+        """
+        A simple method to read the contents of a plain text file
+
+        Args:
+            file_path (str): The path to the file to be read
+
+        Raises:
+            ResourceNotFoundException: Exception raised when the file path cannot be found
+            OSError: Raised when the file cannot be read
+
+        Returns:
+            str: the contents of the file to be read
+        """
         path_obj = Path(file_path)
         if not path_obj.is_file():
             logger.error(f"The path to the file is not a valid path. Kindly check and try again: {file_path}")
             raise ResourceNotFoundException("The path provided to the file is not a valid path.")
         
         try:
-            with open(file_path, "r", encoding="utf-8") as file:
+            with open(path_obj, "r", encoding="utf-8") as file:
                 content = file.read()
             return content
         except OSError as e:
             logger.error(f"I/O Error reading file {path_obj}: {e}")
-            raise ServerError(f"I/O Error while reading file: {path_obj}") from e
+            raise OSError(f"I/O Error while reading file: {path_obj}") from e
     
     
     @API_RETRY_DECORATOR
-    def send_first_message_with_context(self, file_path) -> str:
+    def send_first_message_with_context(self, file_path:str) -> str:
+        """
+        A helper function to load the LLM with the very first message and set up persona
+
+        Args:
+            file_path (str): The path to the file to be read
+
+        Returns:
+            str: Response from the LLM
+        """
         file_content = self.load_file(file_path)
         
         first_user_message = f"CONTEXT START: {file_content} :CONTEXT END"
@@ -162,7 +167,19 @@ class LLMClient:
         return response.text
         
     
-    def parse_json(self, response_text_with_markdown:str) -> json:
+    def parse_json(self, response_text_with_markdown:str) -> dict:
+        """
+        This parses the json file generated from the LLM client and returns the parsed object as a dictionary
+
+        Args:
+            response_text_with_markdown (str): Response from the LLM
+
+        Raises:
+            json.JSONDecodeError: Raised when the jso file cannot be decoded
+
+        Returns:
+            json: parsed json
+        """
         # Assuming response_text_with_markdown contains the model's output
         text = response_text_with_markdown.strip()
 
@@ -183,18 +200,32 @@ class LLMClient:
             return data_dict
         else:
             logger.info("❌ Error: Could not find matching { and } in the response.")
-            raise json.JSONDecodeError(f"❌ Final parsing error:")
+            raise json.JSONDecodeError("JSON delimiters not found.", text, 0)
 
 
     @API_RETRY_DECORATOR
-    def get_response(self, message):
+    def get_response(self, message: str) -> str:
+        """
+        Sends a message to the LLM client and returns the response as a text
+
+        Args:
+            message (str): message to be sent
+
+        Returns:
+            str: response from the LLM client
+        """
         response = self.chat_session.send_message(message)
         return response.text
 
         
     def summarize(self) -> str:
+        """
+        Message sent to the LLM client to summarize
+
+        Returns:
+            str: returns the summary of the text on 5 sentences
+        """
         CACHE_KEY = "summarize_session_context"
-        
         
         if CACHE_KEY in self.chat_history:
             logger.info(f"Cache hit for {CACHE_KEY}")
@@ -208,6 +239,12 @@ class LLMClient:
     
         
     def ask(self, question: str) -> str:
+        """
+        Question sent to the LLM client to get an answer
+
+        Returns:
+            str: returns the answer to the question asked
+        """
         
         normalized_question = question.strip().lower()
         CACHE_KEY = f"QA__{normalized_question}"
@@ -228,6 +265,11 @@ Question: {question}
         
     
     def extract_entities(self) -> str:
+        """
+        Extracts entities from the text
+        Returns:
+            json: returns the extracted entities as a json file
+        """
         
         CACHE_KEY = "extract_entities_session_context"
         
