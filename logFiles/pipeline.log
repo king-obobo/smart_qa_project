@@ -1,0 +1,49 @@
+12/06/2025 10:24:21 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:37:58 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:40:21 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:40:21 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:41:26 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:41:26 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:42:47 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:42:47 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:43:27 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:43:27 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:44:33 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:44:33 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:45:25 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:45:25 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:45:25 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 02:51:14 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 02:58:58 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 02:58:58 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 02:58:58 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:03:52 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:03:52 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: not/here/file.txt
+12/07/2025 03:03:52 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:07:23 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:07:23 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:07:46 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:07:46 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:10:00 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:10:00 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:19:45 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: wrong_path.txt
+12/07/2025 03:19:57 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:19:57 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: wrong_path.txt
+12/07/2025 03:19:57 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:24:33 PM - smart_qa.client - ERROR - I/O Error reading file C:\Users\DELL\AppData\Local\Temp\pytest-of-DELL\pytest-106\test_load_file_oserror0\dummy.txt: Fake I/O error
+12/07/2025 03:24:44 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:24:44 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: wrong_path.txt
+12/07/2025 03:24:44 PM - smart_qa.client - ERROR - I/O Error reading file C:\Users\DELL\AppData\Local\Temp\pytest-of-DELL\pytest-107\test_load_file_oserror0\dummy.txt: Fake I/O error
+12/07/2025 03:24:44 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:29:20 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:29:20 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: wrong_path.txt
+12/07/2025 03:29:20 PM - smart_qa.client - ERROR - I/O Error reading file C:\Users\DELL\AppData\Local\Temp\pytest-of-DELL\pytest-108\test_load_file_oserror0\dummy.txt: Fake I/O error
+12/07/2025 03:29:20 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:32:23 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:32:23 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: wrong_path.txt
+12/07/2025 03:32:23 PM - smart_qa.client - ERROR - I/O Error reading file C:\Users\DELL\AppData\Local\Temp\pytest-of-DELL\pytest-111\test_load_file_oserror0\dummy.txt: Fake I/O error
+12/07/2025 03:32:23 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.
+12/07/2025 03:34:15 PM - smart_qa.client - ERROR - Google API key is required. Missing 'GOOGLE_API_KEY' in the environment variables.
+12/07/2025 03:34:15 PM - smart_qa.client - ERROR - The path to the file is not a valid path. Kindly check and try again: wrong_path.txt
+12/07/2025 03:34:16 PM - smart_qa.client - ERROR - I/O Error reading file C:\Users\DELL\AppData\Local\Temp\pytest-of-DELL\pytest-113\test_load_file_oserror0\dummy.txt: Fake I/O error
+12/07/2025 03:34:16 PM - smart_qa.client - WARNING - Local chat history (cache) has been cleared.

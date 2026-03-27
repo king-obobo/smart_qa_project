@@ -110,11 +110,14 @@ The ask Command (QA) ❓
 
 | Action | Command |
 | --- | --- |
-| **Extract to Screen** | `python main.py extract-entities --file path/to/meeting_notes.txt` |
-| **Extract and Save JSON** | `python main.py extract-entities --file path/to/doc.txt --save output/entities.json` |
+| **Ask Question** | `python main.py ask --file path/to/article.txt -q "What was the closing date of the project?"` |
+| **Save Answer** | `python main.py ask --file path/to/article.txt --question "Who is the primary contact?" --save answers/contact.txt` |
 
 The extract-entities Command (JSON)
 | Action | Command |
 | --- | --- |
 | **Extract to Screen** | `python main.py extract-entities --file path/to/meeting_notes.txt` |
 | **Extract and Save JSON** | `python main.py extract-entities --file path/to/doc.txt --save output/entities.json` |
+
+### 5. Types of files we can Load
+For now, this LLMClient class only supports plain text files (.txt, .md, .json, .py)
